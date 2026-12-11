@@ -58,7 +58,7 @@ Open `style.css`. The first block, at the very top, holds the three colours:
 
 - `--background` is the colour behind the card.
 - `--text` is the colour of the writing.
-- `--accent` is the blue used for your name, the initials, the list lines and the link.
+- `--accent` is the blue used for the initials in the circle, the line under your name, the small heading above the list, the list lines and the link.
 
 Change the six characters after `#` and save. Every place that uses that colour
 changes at once, so these three lines are the only place you need to touch.
