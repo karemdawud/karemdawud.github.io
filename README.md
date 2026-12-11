@@ -127,10 +127,13 @@ appear, open the **Actions** tab of this repository and look at the last
 Nothing here is permanent: every commit is a saved version, so you can always
 open the file's history and go back to how it looked before.
 
-## The two projects
+## The four projects
 
 - To-do list: https://github.com/karemdawud/todo-list
 - Study timer: https://github.com/karemdawud/study-timer
+- Bakery landing page (practice demo): https://github.com/karemdawud/bakery-landing
+- Cafe menu page (practice demo): https://github.com/karemdawud/cafe-menu
 
 Each one has its own README that explains what it is, how to run it and what to
-change first.
+change first. The two page layouts use placeholder content and say so at the top
+of the page.
