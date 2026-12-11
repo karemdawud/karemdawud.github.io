@@ -1,8 +1,8 @@
 # karemdawud.github.io
 
-My personal page. It is one HTML file and one CSS file: no frameworks, no build
-step, nothing to install. Open the files in any text editor, change them, save,
-and the page changes.
+My personal page. One HTML file, one CSS file. No frameworks, no build step,
+nothing to install. Open the files in any text editor, change them, save, and the
+page changes.
 
 The live page: https://karemdawud.github.io/
 
@@ -10,7 +10,7 @@ The live page: https://karemdawud.github.io/
 
 | File | What it is |
 | --- | --- |
-| `index.html` | The words on the page: name, intro, the list, the link. |
+| `index.html` | The words on the page: header, About, Skills, Projects, Contact, footer. |
 | `style.css` | How the page looks: colours, spacing, fonts, and the phone layout. |
 | `README.md` | This file. It is not part of the page. |
 
@@ -21,62 +21,90 @@ the top of `index.html`:
 <link rel="stylesheet" href="style.css">
 ```
 
-Leave that line alone, or the page will lose all its styling.
+Leave that line alone, or the page loses all its styling.
+
+## The page in order
+
+1. **Header.** The blue circle with your initials and the menu: About, Skills,
+   Projects, Contact. Each menu link jumps to the section with the same id.
+2. **About.** Your name, the line under it, and two short paragraphs.
+3. **Skills.** A row of pills, one per skill.
+4. **Projects.** Two cards, each with a live link and a code link.
+5. **Contact.** The link to your GitHub profile. There is no email address on
+   the page on purpose.
+6. **Footer.** One small line.
 
 ## How to change the text
 
 Open `index.html`. Each piece of writing sits between a tag that opens and a tag
-that closes, like this: `<h1>Karem Dawud</h1>`. Change only the words between
-`>` and `<`, and leave the tags where they are.
+that closes, like `<h1>Karem Dawud</h1>`. Change only the words between `>` and
+`<` and leave the tags where they are.
 
 | What you see on the page | Where it lives in `index.html` |
 | --- | --- |
-| Your initials in the circle | `<div class="monogram">KD</div>` |
-| Your name | `<h1>Karem Dawud</h1>` |
+| The initials in the circle | `<span class="monogram">KD</span>` |
+| The name in the header | `<span class="brand-name">` |
+| The menu items | the `<li>` items inside `<nav class="nav">` |
+| Your name, big | `<h1>Karem Dawud</h1>` |
 | The blue line under your name | `<p class="role">` |
-| The paragraph about you | `<p class="bio">` |
-| The heading of the list | `<h2>What I am learning</h2>` |
-| The link at the bottom | `<a class="link" href="https://github.com/karemdawud">` |
+| The two paragraphs about you | the two `<p class="lead">` blocks |
+| The line under "Skills" | `<p class="section-lead">` |
+| The skill pills | the `<li>` items inside `<ul class="skills">` |
+| The line about frameworks | `<p class="note">` |
+| Each project card | one `<article class="project">` block |
+| The GitHub link | `<a class="big-link" href="https://github.com/karemdawud">` |
+| The footer line | inside `<footer class="site-footer">` |
 
-The list of subjects is inside `<ul class="learning">`. Every subject is one
-`<li>...</li>` block with two parts: the subject in `<span class="subject">` and
-the small line under it in `<span class="detail">`. To add a subject, copy a
-whole `<li>` block and change its words. To remove one, delete the whole block,
-from `<li>` to `</li>`.
+**Add a skill:** copy one line like `<li>CSS</li>` and change the word.
+
+**Remove a skill:** delete that whole line.
+
+**Add a third project:** copy a whole block, from `<article class="project">` to
+`</article>`, and change the title, the description and the two links.
+
+**Change a link:** the address is the part inside `href="..."`. Change only what
+is inside the quotes.
 
 ## How to change the colours
 
-Open `style.css`. The first block, at the very top, holds the three colours:
+Open `style.css`. The first block holds every colour:
 
 ```css
 :root {
-  --background: #f4f6fb;
-  --text: #1b1e27;
-  --accent: #4361ee;
+  --background: #f7f8fc;
+  --surface: #ffffff;
+  --ink: #14161c;
+  --muted: #5b6273;
+  --line: #e5e8f0;
+  --accent: #3b5bdb;
 }
 ```
 
-- `--background` is the colour behind the card.
-- `--text` is the colour of the writing.
-- `--accent` is the blue used for the initials in the circle, the line under your name, the small heading above the list, the list lines and the link.
+- `--background` is the colour behind everything.
+- `--surface` is the colour of the cards.
+- `--ink` is the main writing.
+- `--muted` is the smaller, greyer writing.
+- `--line` is the thin borders.
+- `--accent` is the blue used for links, the initials, the small headings and the
+  hover states.
 
 Change the six characters after `#` and save. Every place that uses that colour
-changes at once, so these three lines are the only place you need to touch.
+changes at once, so this block is the only place you need to touch.
 
 To try something quickly: `#111111` is near black, `#ffffff` is white,
-`#e63946` is red, `#2a9d8f` is green.
+`#0f9d76` is green, `#b42318` is red.
 
-The card itself is white. If you want to change it, look for
-`background-color: #ffffff;` inside the `.page` rule.
-
-## How to change the font or the text size
+## How to change the font or the sizes
 
 - `font-family` in the `body` rule sets the font. It uses fonts already on the
   device, so the page loads instantly.
 - `font-size: 17px` in the same rule sets the normal text size.
-- Section 6 at the bottom of `style.css` holds the changes for bigger screens.
-  The page is written for phones first, so that block only makes it roomier on a
-  laptop. That is also why it looks right on a phone.
+- `h1` uses `clamp(2rem, 6vw, 2.9rem)`: the name grows with the screen but never
+  gets smaller than 2rem or bigger than 2.9rem. Change those two numbers to taste.
+- Section 8 at the bottom holds the layout for bigger screens. The page is
+  written for phones first, so that block only makes it roomier on a laptop.
+- Section 9 hides the name next to the circle on very small phones, so the menu
+  still fits on one line.
 
 ## How the live page gets updated
 
@@ -98,3 +126,11 @@ appear, open the **Actions** tab of this repository and look at the last
 
 Nothing here is permanent: every commit is a saved version, so you can always
 open the file's history and go back to how it looked before.
+
+## The two projects
+
+- To-do list: https://github.com/karemdawud/todo-list
+- Study timer: https://github.com/karemdawud/study-timer
+
+Each one has its own README that explains what it is, how to run it and what to
+change first.
