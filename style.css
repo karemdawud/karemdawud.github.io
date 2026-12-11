@@ -1,0 +1,164 @@
+/* ============================================================
+   1. THE COLOURS
+   Change these three values to change the whole page.
+   A colour is written as a hex code: # and six characters.
+   #ffffff is white, #000000 is black, #4361ee is blue.
+   ============================================================ */
+:root {
+  --background: #f4f6fb;   /* the colour behind the card */
+  --text: #1b1e27;         /* the colour of the writing */
+  --accent: #4361ee;       /* the colour of your name and the details */
+}
+
+/* ============================================================
+   2. THE BASICS
+   ============================================================ */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 20px 16px 40px;
+  background-color: var(--background);
+  color: var(--text);
+  font-family: system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+  font-size: 17px;
+  line-height: 1.65;
+}
+
+/* The white card that holds everything. */
+.page {
+  background-color: #ffffff;
+  width: 100%;
+  max-width: 640px;
+  margin: 0 auto;            /* this centres the card */
+  padding: 32px 24px;
+  border-radius: 16px;
+  box-shadow: 0 10px 30px rgba(20, 30, 60, 0.07);
+}
+
+/* ============================================================
+   3. THE TOP OF THE PAGE
+   ============================================================ */
+/* The circle with your initials. */
+.monogram {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background-color: var(--accent);
+  color: #ffffff;
+  font-size: 1.15rem;
+  font-weight: 600;
+  letter-spacing: 1px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 20px;
+}
+
+h1 {
+  margin: 0;
+  font-size: 1.9rem;
+  line-height: 1.2;
+  letter-spacing: -0.5px;
+}
+
+/* The line under your name. */
+.role {
+  margin: 6px 0 20px;
+  font-size: 1rem;
+  color: var(--accent);
+}
+
+/* The paragraph about you. */
+.bio {
+  margin: 0 0 32px;
+}
+
+/* ============================================================
+   4. THE "WHAT I AM LEARNING" LIST
+   ============================================================ */
+h2 {
+  margin: 0 0 14px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  color: var(--accent);
+}
+
+.learning {
+  list-style: none;   /* removes the round bullets */
+  margin: 0;
+  padding: 0;
+}
+
+.learning li {
+  padding: 14px 0 14px 16px;
+  border-left: 3px solid var(--accent);
+  margin-bottom: 10px;
+  background-color: #f8f9ff;
+  border-radius: 0 8px 8px 0;
+}
+
+.learning li:last-child {
+  margin-bottom: 0;
+}
+
+.subject {
+  display: block;
+  font-weight: 600;
+}
+
+.detail {
+  display: block;
+  font-size: 0.95rem;
+  opacity: 0.72;
+}
+
+/* ============================================================
+   5. THE BOTTOM OF THE PAGE
+   ============================================================ */
+.footer {
+  margin-top: 32px;
+  padding-top: 20px;
+  border-top: 1px solid #e8eaf3;
+}
+
+.link {
+  color: var(--accent);
+  font-weight: 600;
+  text-decoration: none;
+  border-bottom: 2px solid transparent;
+}
+
+.link:hover,
+.link:focus {
+  border-bottom-color: var(--accent);
+}
+
+.note {
+  margin: 12px 0 0;
+  font-size: 0.85rem;
+  opacity: 0.55;
+}
+
+/* ============================================================
+   6. BIGGER SCREENS
+   The page is built for phones first. This part makes it a
+   little roomier on a laptop, and nothing else.
+   ============================================================ */
+@media (min-width: 640px) {
+  body {
+    padding: 56px 24px;
+  }
+
+  .page {
+    padding: 48px 48px 40px;
+  }
+
+  h1 {
+    font-size: 2.3rem;
+  }
+}
