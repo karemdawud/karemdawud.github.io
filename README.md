@@ -12,7 +12,7 @@ The live page: https://karemdawud.github.io/
 | --- | --- |
 | `index.html` | The words on the page: header, hero, work, about, contact, footer. |
 | `style.css` | How the page looks: colours, spacing, type, the phone layout, dark mode. |
-| `assets/` | The four project screenshots and `og.png`, the picture that shows up when the link is shared. |
+| `assets/` | The four project screenshots and `og.svg`, the picture that shows up when the link is shared. |
 | `README.md` | This file. It is not part of the page. |
 
 `index.html` is connected to `style.css` by this one line in the `<head>`:
@@ -67,9 +67,10 @@ section there is a commented-out block. Paste your address into it, remove the
 
 ## How to change a project screenshot
 
-The pictures in `assets/` are 1200 by 750 pixels. To replace one, take a
-screenshot of the project page, crop it to the same shape, save it as a JPG with
-the same filename, and commit it. Nothing else needs to change.
+Each picture in `assets/` is an SVG file holding a screenshot inside it, 1200 by
+750 pixels. To replace one, upload the new picture into the `assets` folder
+(GitHub Desktop is the easiest way), then change the `src` in `index.html` to
+point at the new file. Nothing else needs to change.
 
 ## How to change the colours
 
