@@ -1,8 +1,8 @@
 # karemdawud.github.io
 
-My personal page. One HTML file, one CSS file. No frameworks, no build step,
-nothing to install. Open the files in any text editor, change them, save, and the
-page changes.
+My personal page. One HTML file, one CSS file, a folder of screenshots. No
+frameworks, no build step, nothing to install. Open the files in any text editor,
+change them, save, and the page changes.
 
 The live page: https://karemdawud.github.io/
 
@@ -10,12 +10,12 @@ The live page: https://karemdawud.github.io/
 
 | File | What it is |
 | --- | --- |
-| `index.html` | The words on the page: header, About, Skills, Projects, Contact, footer. |
-| `style.css` | How the page looks: colours, spacing, fonts, and the phone layout. |
+| `index.html` | The words on the page: header, hero, work, about, contact, footer. |
+| `style.css` | How the page looks: colours, spacing, type, the phone layout, dark mode. |
+| `assets/` | The four project screenshots and `og.png`, the picture that shows up when the link is shared. |
 | `README.md` | This file. It is not part of the page. |
 
-`index.html` is the page. `style.css` is connected to it by this one line near
-the top of `index.html`:
+`index.html` is connected to `style.css` by this one line in the `<head>`:
 
 ```html
 <link rel="stylesheet" href="style.css">
@@ -25,14 +25,14 @@ Leave that line alone, or the page loses all its styling.
 
 ## The page in order
 
-1. **Header.** The blue circle with your initials and the menu: About, Skills,
-   Projects, Contact. Each menu link jumps to the section with the same id.
-2. **About.** Your name, the line under it, and two short paragraphs.
-3. **Skills.** A row of pills, one per skill.
-4. **Projects.** Two cards, each with a live link and a code link.
-5. **Contact.** The link to your GitHub profile. There is no email address on
-   the page on purpose.
-6. **Footer.** One small line.
+1. **Header.** The blue square with your initials and three links: Work, About, Contact.
+2. **Hero.** Your name, one sentence about what you build, a short paragraph, two
+   buttons, and the row of skills.
+3. **Selected work.** Four cards. Each card has a screenshot, a title, one line
+   about the project, the tags, and two links: Live page and Code.
+4. **About.** Two paragraphs about you, and the list of facts on the right.
+5. **Get in touch.** The GitHub link.
+6. **Footer.** Two small lines.
 
 ## How to change the text
 
@@ -42,28 +42,34 @@ that closes, like `<h1>Karem Dawud</h1>`. Change only the words between `>` and
 
 | What you see on the page | Where it lives in `index.html` |
 | --- | --- |
-| The initials in the circle | `<span class="monogram">KD</span>` |
-| The name in the header | `<span class="brand-name">` |
-| The menu items | the `<li>` items inside `<nav class="nav">` |
-| Your name, big | `<h1>Karem Dawud</h1>` |
-| The blue line under your name | `<p class="role">` |
-| The two paragraphs about you | the two `<p class="lead">` blocks |
-| The line under "Skills" | `<p class="section-lead">` |
-| The skill pills | the `<li>` items inside `<ul class="skills">` |
-| The line about frameworks | `<p class="note">` |
-| Each project card | one `<article class="project">` block |
-| The GitHub link | `<a class="big-link" href="https://github.com/karemdawud">` |
-| The footer line | inside `<footer class="site-footer">` |
+| The line above your name | `<p class="eyebrow">` |
+| Your name, big | `<h1>` |
+| The one sentence under it | `<p class="tagline">` |
+| The paragraph under that | `<p class="lead">` |
+| The buttons | the two `<a class="button">` links |
+| The skill pills | the `<li>` items inside `<ul class="stack">` |
+| Each project card | one `<article class="card">` block |
+| The "Demo" label | `<span class="badge">Demo</span>` |
+| The About paragraphs | the two `<p>` blocks inside `<div class="about-text">` |
+| The facts list | the `<div>` rows inside `<dl class="facts">` |
+| The GitHub links | any `href="https://github.com/karemdawud"` |
+| The footer lines | the two `<p>` inside `<footer>` |
 
-**Add a skill:** copy one line like `<li>CSS</li>` and change the word.
+**Add a project:** copy a whole `<article class="card">` block, from `<article`
+to `</article>`, then change the screenshot, the title, the line about it, the
+tags and the two links.
 
-**Remove a skill:** delete that whole line.
+**Add a skill:** copy one `<li>CSS</li>` line and change the word.
 
-**Add a third project:** copy a whole block, from `<article class="project">` to
-`</article>`, and change the title, the description and the two links.
+**Add an email address or a WhatsApp button:** at the bottom of the Contact
+section there is a commented-out block. Paste your address into it, remove the
+`<!--` and `-->` marks, and delete the GitHub line above it.
 
-**Change a link:** the address is the part inside `href="..."`. Change only what
-is inside the quotes.
+## How to change a project screenshot
+
+The pictures in `assets/` are 1200 by 750 pixels. To replace one, take a
+screenshot of the project page, crop it to the same shape, save it as a JPG with
+the same filename, and commit it. Nothing else needs to change.
 
 ## How to change the colours
 
@@ -71,40 +77,31 @@ Open `style.css`. The first block holds every colour:
 
 ```css
 :root {
-  --background: #f7f8fc;
-  --surface: #ffffff;
-  --ink: #14161c;
-  --muted: #5b6273;
-  --line: #e5e8f0;
-  --accent: #3b5bdb;
+  --bg: #fbfaf8;          /* the page behind everything */
+  --surface: #ffffff;     /* cards */
+  --ink: #16181d;         /* the main writing */
+  --muted: #5c6069;       /* the smaller, greyer writing */
+  --line: #e6e3dc;        /* thin borders */
+  --accent: #3b5bdb;      /* links, buttons, small labels */
 }
 ```
 
-- `--background` is the colour behind everything.
-- `--surface` is the colour of the cards.
-- `--ink` is the main writing.
-- `--muted` is the smaller, greyer writing.
-- `--line` is the thin borders.
-- `--accent` is the blue used for links, the initials, the small headings and the
-  hover states.
-
 Change the six characters after `#` and save. Every place that uses that colour
-changes at once, so this block is the only place you need to touch.
+changes at once.
 
-To try something quickly: `#111111` is near black, `#ffffff` is white,
-`#0f9d76` is green, `#b42318` is red.
+There is a second colour block further down, inside `@media (prefers-color-scheme:
+dark)`. Those are the colours for phones and laptops set to dark mode. Keep the
+two blocks in step: the same six names, different values.
 
 ## How to change the font or the sizes
 
 - `font-family` in the `body` rule sets the font. It uses fonts already on the
   device, so the page loads instantly.
 - `font-size: 17px` in the same rule sets the normal text size.
-- `h1` uses `clamp(2rem, 6vw, 2.9rem)`: the name grows with the screen but never
-  gets smaller than 2rem or bigger than 2.9rem. Change those two numbers to taste.
-- Section 8 at the bottom holds the layout for bigger screens. The page is
+- `h1` uses `clamp(2.6rem, 7vw, 4rem)`: your name grows with the screen but
+  never gets smaller than 2.6rem or bigger than 4rem.
+- Section 10 at the bottom holds the layout for bigger screens. The page is
   written for phones first, so that block only makes it roomier on a laptop.
-- Section 9 hides the name next to the circle on very small phones, so the menu
-  still fits on one line.
 
 ## How the live page gets updated
 
