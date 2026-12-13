@@ -366,6 +366,29 @@ h2 {
 }
 .big-link:hover { border-bottom-color: var(--accent); text-decoration: none; }
 
+.contact-actions {
+  margin: 26px 0 0;
+}
+
+.button-wa {
+  background: #075e54;
+  border-color: #075e54;
+  color: #ffffff;
+  padding: 12px 24px;
+  font-weight: 600;
+}
+.button-wa:hover {
+  background: #0a7568;
+  border-color: #0a7568;
+  filter: none;
+}
+
+.secondary {
+  margin: 20px 0 0;
+  font-size: 0.95rem;
+  color: var(--muted);
+}
+
 /* 9. FOOTER ------------------------------------------------- */
 .site-footer {
   border-top: 1px solid var(--line);
