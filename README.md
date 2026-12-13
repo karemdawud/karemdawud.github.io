@@ -31,7 +31,7 @@ Leave that line alone, or the page loses all its styling.
 3. **Selected work.** Four cards. Each card has a screenshot, a title, one line
    about the project, the tags, and two links: Live page and Code.
 4. **About.** Two paragraphs about you, and the list of facts on the right.
-5. **Get in touch.** The GitHub link.
+5. **Get in touch.** Your email address, with the GitHub link under it.
 6. **Footer.** Two small lines.
 
 ## How to change the text
@@ -52,6 +52,7 @@ that closes, like `<h1>Karem Dawud</h1>`. Change only the words between `>` and
 | The "Demo" label | `<span class="badge">Demo</span>` |
 | The About paragraphs | the two `<p>` blocks inside `<div class="about-text">` |
 | The facts list | the `<div>` rows inside `<dl class="facts">` |
+| Your email address | the `href="mailto:..."` in the contact section |
 | The GitHub links | any `href="https://github.com/karemdawud"` |
 | The footer lines | the two `<p>` inside `<footer>` |
 
@@ -61,9 +62,8 @@ tags and the two links.
 
 **Add a skill:** copy one `<li>CSS</li>` line and change the word.
 
-**Add an email address or a WhatsApp button:** at the bottom of the Contact
-section there is a commented-out block. Paste your address into it, remove the
-`<!--` and `-->` marks, and delete the GitHub line above it.
+**Change your email address:** find `mailto:` in the contact section and change
+the address in both places on that line, inside the quotes and between the tags.
 
 ## How to change a project screenshot
 
